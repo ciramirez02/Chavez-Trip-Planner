@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✈️ Trip Planner — Find Your Next Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       OFFLINE INDICATOR
+  ============================================================ -->
+  <div id="offline-banner" class="offline-banner hidden">
+    <span>⚠️ Reconnecting to Firebase...</span>
+  </div>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="header-brand">
+        <h1>✈️ Trip Planner</h1>
+        <p class="header-subtitle">Find your next adventure</p>
+      </div>
+      <div class="header-actions">
+        <div id="current-user-pill" class="user-pill hidden">
+          <span id="current-user-dot" class="user-dot"></span>
+          <span id="current-user-name"></span>
+          <span id="current-user-airport" class="user-airport-badge"></span>
+        </div>
+        <button id="btn-add-destination" class="btn-primary">
+          ＋ Add Destination
+        </button>
+      </div>
+    </div>
+
+    <div class="header-cousins">
+      <span class="cousins-label">Who's planning:</span>
+      <div id="cousins-list" class="cousins-list">
+        <span class="cousins-empty">Waiting for planners to join...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       FILTER BAR
+  ============================================================ -->
+  <div class="filter-bar">
+    <div class="filter-bar-inner">
+      <button class="filter-btn active" data-filter="all">🌍 All</button>
+      <button class="filter-btn" data-filter="beach">🏖️ Beach</button>
+      <button class="filter-btn" data-filter="nightlife">🎉 Nightlife</button>
+      <button class="filter-btn" data-filter="hiking">🥾 Hiking</button>
+      <button class="filter-btn" data-filter="food">🍜 Food</button>
+      <button class="filter-btn" data-filter="water">🤿 Water Sports</button>
+      <button class="filter-btn" data-filter="culture">🏛️ Culture</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main class="main-content">
+
+    <!-- Trip Dates Panel -->
+    <div class="trip-dates-panel" id="trip-dates-panel">
+      <div class="trip-dates-header">
+        <span class="trip-dates-title">📅 Trip Dates</span>
+        <button class="btn-suggest-dates" onclick="openSuggestDatesModal()">＋ Suggest Dates</button>
+      </div>
+      <div class="date-suggestions-list" id="date-suggestions-list">
+        <span class="date-suggestions-empty">No dates suggested yet — be the first!</span>
+      </div>
+    </div>
+
+    <!-- Destinations Grid -->
+    <div id="destinations-grid" class="destinations-grid">
+      <!-- Cards rendered by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-state-inner">
+        <div class="empty-state-icon">🗺️</div>
+        <h2>No destinations yet!</h2>
+        <p>Start planning your trip by adding destinations you want to explore.</p>
+        <button class="btn-primary" onclick="openAddModal()">＋ Add your first destination</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       SUGGEST DATES MODAL
+  ============================================================ -->
+  <div id="modal-suggest-dates" class="modal-overlay hidden">
+    <div class="modal-box suggest-dates-modal">
+      <div class="modal-header">
+        <h2>📅 Suggest Trip Dates</h2>
+        <button class="modal-close" onclick="closeSuggestDatesModal()">✕</button>
+      </div>
+      <div class="suggest-dates-body">
+        <div class="form-group">
+          <label for="suggest-start-date">Start Date</label>
+          <input type="date" id="suggest-start-date" />
+        </div>
+        <div class="form-group">
+          <label for="suggest-end-date">End Date</label>
+          <input type="date" id="suggest-end-date" />
+        </div>
+        <div class="form-group">
+          <label for="suggest-note">Note (optional)</label>
+          <input type="text" id="suggest-note" placeholder='e.g. "Cheapest flights I found"' maxlength="120" autocomplete="off" />
+        </div>
+        <button class="btn-primary btn-full" onclick="submitDateSuggestion()">Submit Suggestion</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ADD DEAL MODAL
+  ============================================================ -->
+  <div id="modal-add-deal" class="modal-overlay hidden">
+    <div class="modal-box add-deal-modal">
+      <div class="modal-header">
+        <h2>💰 Add a Deal</h2>
+        <button class="modal-close" onclick="closeAddDealModal()">✕</button>
+      </div>
+      <div class="add-deal-body">
+        <div class="form-group">
+          <label for="deal-type">Type</label>
+          <select id="deal-type" class="deal-select">
+            <option value="flight">✈️ Flight</option>
+            <option value="hotel">🏨 Hotel</option>
+            <option value="airbnb">🏡 Airbnb</option>
+            <option value="activity">🎯 Activity</option>
+            <option value="other">🎟️ Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="deal-title">Title</label>
+          <input type="text" id="deal-title" placeholder='e.g. "LAX → CUN roundtrip"' maxlength="100" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="deal-price">Price</label>
+          <input type="text" id="deal-price" placeholder='e.g. "$287"' maxlength="40" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="deal-link">Link (optional)</label>
+          <input type="url" id="deal-link" placeholder="https://..." autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="deal-note">Expiry / Note (optional)</label>
+          <input type="text" id="deal-note" placeholder='e.g. "Expires Friday" or "Use code SUMMER20"' maxlength="120" autocomplete="off" />
+        </div>
+        <button class="btn-primary btn-full" onclick="submitDeal()">Save Deal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       USER SETUP MODAL
+  ============================================================ -->
+  <div id="modal-setup" class="modal-overlay active">
+    <div class="modal-box setup-modal">
+      <div class="setup-hero">
+        <div class="setup-emoji">✈️</div>
+        <h2>Welcome to Trip Planner!</h2>
+        <p>Tell us who you are before we start exploring</p>
+      </div>
+      <form id="setup-form" class="setup-form">
+        <div class="form-group">
+          <label for="setup-name">Your Name</label>
+          <input
+            type="text"
+            id="setup-name"
+            placeholder="e.g. Chris"
+            maxlength="30"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="setup-airport-search">Your Home Airport</label>
+          <div class="airport-search-wrap">
+            <input
+              type="text"
+              id="setup-airport-search"
+              placeholder="Search airport... (e.g. LAX, Miami)"
+              autocomplete="off"
+            />
+            <div id="airport-dropdown" class="airport-dropdown hidden"></div>
+            <input type="hidden" id="setup-airport-code" />
+          </div>
+          <div id="setup-airport-selected" class="airport-selected hidden"></div>
+        </div>
+        <button type="submit" class="btn-primary btn-full">
+          Let's Plan! 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ADD DESTINATION MODAL
+  ============================================================ -->
+  <div id="modal-add" class="modal-overlay hidden">
+    <div class="modal-box add-modal">
+      <div class="modal-header">
+        <h2>Add a Destination</h2>
+        <button class="modal-close" onclick="closeAddModal()">✕</button>
+      </div>
+      <div class="modal-search">
+        <input
+          type="text"
+          id="dest-search-input"
+          placeholder="🔍 Search destinations..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="dest-search-results" class="dest-search-results">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DESTINATION DETAIL MODAL
+  ============================================================ -->
+  <div id="modal-detail" class="modal-overlay hidden">
+    <div class="modal-box detail-modal">
+      <button class="modal-close detail-close" id="detail-close-btn">✕</button>
+      <div id="detail-content">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FIREBASE v10 COMPAT (CDN)
+  ============================================================ -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- APP SCRIPT -->
+  <script src="app.js"></script>
+</body>
+</html>
