@@ -1693,6 +1693,68 @@ const DESTINATIONS = [
 ];
 
 // ============================================================
+// DESTINATION IMAGES (Unsplash)
+// ============================================================
+const DESTINATION_IMAGES = {
+  'cancun-mexico':           'https://images.unsplash.com/photo-1552074284-5e88ef1aef18?auto=format&fit=crop&w=800&q=80',
+  'cabo-san-lucas':          'https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=800&q=80',
+  'tulum-mexico':            'https://images.unsplash.com/photo-1537953773345-d172ccf13cf4?auto=format&fit=crop&w=800&q=80',
+  'puerto-rico-san-juan':    'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=800&q=80',
+  'jamaica-montego-bay':     'https://images.unsplash.com/photo-1559494007-9f5847c49d94?auto=format&fit=crop&w=800&q=80',
+  'aruba':                   'https://images.unsplash.com/photo-1586861203927-800a5acdcc4d?auto=format&fit=crop&w=800&q=80',
+  'punta-cana-dr':           'https://images.unsplash.com/photo-1614094082869-cd4e4b2905c7?auto=format&fit=crop&w=800&q=80',
+  'costa-rica-san-jose':     'https://images.unsplash.com/photo-1518259102261-b40117eabbc9?auto=format&fit=crop&w=800&q=80',
+  'medellin-colombia':       'https://images.unsplash.com/photo-1599458252573-56ae36120de1?auto=format&fit=crop&w=800&q=80',
+  'cartagena-colombia':      'https://images.unsplash.com/photo-1598112956566-1c8e2b43ae2c?auto=format&fit=crop&w=800&q=80',
+  'barcelona-spain':         'https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?auto=format&fit=crop&w=800&q=80',
+  'ibiza-spain':             'https://images.unsplash.com/photo-1573551088709-53e82e3b9cf0?auto=format&fit=crop&w=800&q=80',
+  'lisbon-portugal':         'https://images.unsplash.com/photo-1548707309-dcebeab9ea9b?auto=format&fit=crop&w=800&q=80',
+  'amsterdam-netherlands':   'https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?auto=format&fit=crop&w=800&q=80',
+  'prague-czech-republic':   'https://images.unsplash.com/photo-1592906209472-a36b1f3782ef?auto=format&fit=crop&w=800&q=80',
+  'greece-athens-santorini': 'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=800&q=80',
+  'bali-indonesia':          'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80',
+  'bangkok-thailand':        'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80',
+  'phuket-thailand':         'https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=800&q=80',
+  'tokyo-japan':             'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80',
+  'hawaii-honolulu':         'https://images.unsplash.com/photo-1505852679233-d9fd70aff56d?auto=format&fit=crop&w=800&q=80',
+  'dubrovnik-croatia':       'https://images.unsplash.com/photo-1555990538-c4de9ac6c59c?auto=format&fit=crop&w=800&q=80',
+  'las-vegas-usa':           'https://images.unsplash.com/photo-1605833556294-ea5c7a74f57d?auto=format&fit=crop&w=800&q=80',
+  'miami-usa':               'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?auto=format&fit=crop&w=800&q=80',
+  'new-orleans-usa':         'https://images.unsplash.com/photo-1568989765572-5a9e6f56bab8?auto=format&fit=crop&w=800&q=80',
+};
+
+// ============================================================
+// WEATHER DATA — per destination, per season
+// ============================================================
+const WEATHER_DATA = {
+  'cancun-mexico':           { peak: '72–82°F · Sunny & dry · Low humidity · Perfect beach weather', shoulder: '80–88°F · Warm with brief showers · Still excellent', off: '86–95°F · Hot, humid & stormy · Hurricane risk Jun–Oct' },
+  'cabo-san-lucas':          { peak: '65–82°F · Sunny & dry · Cool evenings · Ideal', shoulder: '75–90°F · Warm, minimal rain · Very good', off: '88–100°F · Scorching heat · Humid · Tropical storms possible' },
+  'tulum-mexico':            { peak: '72–84°F · Low humidity · Sunny · Perfect', shoulder: '80–88°F · Warm · Light afternoon showers', off: '86–93°F · Hot & muggy · Heavy afternoon rain · Hurricane risk' },
+  'puerto-rico-san-juan':    { peak: '75–85°F · Trade winds keep it comfortable · Low rain', shoulder: '78–86°F · Warm & mostly sunny · Occasional showers', off: '82–90°F · Hot · Hurricane season Jul–Oct · Cheaper flights' },
+  'jamaica-montego-bay':     { peak: '75–85°F · Low humidity · Sunny · Perfect beach weather', shoulder: '80–88°F · Warm, light rain possible · Still great', off: '84–92°F · Hot & humid · Hurricane risk Aug–Oct' },
+  'aruba':                   { peak: '80–84°F · Always sunny · Outside hurricane belt · Year-round great', shoulder: '80–84°F · Consistently sunny · Wind keeps it cool', off: '80–84°F · Still excellent · Aruba rarely gets hurricanes' },
+  'punta-cana-dr':           { peak: '75–84°F · Sunny · Low humidity · Ideal', shoulder: '80–88°F · Warm · Brief afternoon showers', off: '84–92°F · Hot & humid · Hurricane risk · Heavy rain possible' },
+  'costa-rica-san-jose':     { peak: '68–82°F · Dry season · Sunny · Best time to visit', shoulder: '70–82°F · Start of green season · Mornings sunny · Afternoon rain', off: '70–80°F · Rainy season · Lush but very wet · Cheaper' },
+  'medellin-colombia':       { peak: '60–75°F · "City of Eternal Spring" · Comfortable year-round', shoulder: '62–75°F · Slightly more rain · Still very pleasant', off: '65–75°F · Rainy season · Can be overcast · Still mild' },
+  'cartagena-colombia':      { peak: '80–88°F · Dry & breezy · Low humidity · Best weather', shoulder: '82–90°F · Hot · Some rain · Still enjoyable', off: '82–90°F · Hot & humid · Heavy rain · But beach still works' },
+  'barcelona-spain':         { peak: '65–82°F · Sunny · Crowded but beautiful · Perfect Mediterranean', shoulder: '55–72°F · Warm days, cool evenings · Fewer tourists', off: '45–60°F · Cool & sometimes rainy · Great for city sightseeing' },
+  'ibiza-spain':             { peak: '72–90°F · Hot & sunny · Peak party season', shoulder: '60–75°F · Warm · Quieter · Clubs still open', off: '50–62°F · Cool · Most clubs closed · Off-season ghost town' },
+  'lisbon-portugal':         { peak: '65–82°F · Sunny & warm · Minimal rain · Best time', shoulder: '55–72°F · Mild · Some rain · Fewer crowds', off: '48–60°F · Mild winters (rarely freezing) · Rainy but charming' },
+  'amsterdam-netherlands':   { peak: '60–75°F · Long sunny days · Canals buzzing · Best time', shoulder: '45–65°F · Cool · Occasional rain · Locals\' favorite', off: '35–48°F · Cold & rainy · Cozy cafés · Very few tourists' },
+  'prague-czech-republic':   { peak: '65–80°F · Warm · Sunny · Very crowded', shoulder: '45–65°F · Cool · Beautiful fall colors · Fewer crowds', off: '28–40°F · Cold · Can snow · Magical Christmas markets' },
+  'greece-athens-santorini': { peak: '78–92°F · Hot & sunny · Crowded · Book way ahead', shoulder: '62–78°F · Warm · Perfect · Fewer tourists', off: '48–62°F · Mild winters · Some rain · Very quiet' },
+  'bali-indonesia':          { peak: '75–85°F · Dry season · Low humidity · Sunny · Perfect', shoulder: '78–86°F · Shoulder of wet season · Some afternoon rain', off: '78–86°F · Wet season · Heavy daily rain · Very lush · Cheap' },
+  'bangkok-thailand':        { peak: '82–95°F · Dry & hot · Sunny · Best for sightseeing', shoulder: '82–95°F · Transition · Occasional rain', off: '82–95°F · Monsoon · Heavy daily rain but short bursts · Very cheap' },
+  'phuket-thailand':         { peak: '78–90°F · Dry season · Calm sea · Perfect beach weather', shoulder: '80–90°F · Early/late monsoon · Mixed', off: '80–90°F · Monsoon (May–Oct) · Rough seas · Heavy rain · Cheap' },
+  'tokyo-japan':             { peak: '65–80°F (spring) / 70–85°F (fall) · Cherry blossoms/foliage · Ideal', shoulder: '50–70°F · Cool · Shoulder crowds', off: '25–45°F · Cold · Snow possible · Beautiful but bundle up' },
+  'hawaii-honolulu':         { peak: '75–85°F · Dry season · Lower humidity · Sunny · Best weather', shoulder: '72–82°F · Warm with occasional showers · Still great', off: '70–80°F · "Rainy" season · Brief showers · Still paradise' },
+  'dubrovnik-croatia':       { peak: '75–88°F · Hot & sunny · Peak crowds · Book ahead', shoulder: '60–78°F · Warm · Beautiful · Far fewer tourists', off: '45–58°F · Mild · Some rain · Very quiet · Cheap' },
+  'las-vegas-usa':           { peak: '70–82°F (spring) / 65–78°F (fall) · Perfect · Not too hot', shoulder: '55–70°F · Cool evenings · Comfortable', off: '95–108°F (summer) · Brutal desert heat · Indoor A/C life' },
+  'miami-usa':               { peak: '72–82°F · Dry season · Low humidity · Perfect · Sunny', shoulder: '80–88°F · Warm · Some afternoon storms', off: '85–95°F · Hot & very humid · Hurricane risk Aug–Oct · Stormy' },
+  'new-orleans-usa':         { peak: '55–72°F · Cool & comfortable · Mardi Gras season · Lively', shoulder: '65–80°F · Warm · Occasional rain', off: '88–95°F · Hot & oppressively humid · Afternoon thunderstorms' },
+};
+
+// ============================================================
 // COLOR PALETTE — One per user
 // ============================================================
 const USER_COLORS = ['#e63946', '#2a9d8f', '#e9c46a', '#7209b7', '#f4a261', '#023e8a'];
@@ -2233,18 +2295,26 @@ function buildCardHTML(dest) {
     ? `<div class="seasonal-banner ${seasonal.status}" id="seasonal-banner-${dest.id}">${seasonal.label}</div>`
     : `<div id="seasonal-banner-${dest.id}"></div>`;
 
+  const imgURL = DESTINATION_IMAGES[dest.id] || '';
+
   return `
     <div class="dest-card" id="card-${dest.id}">
-      <div class="card-gradient-bar" style="background:${dest.gradient || 'linear-gradient(135deg,#667eea,#764ba2)'}"></div>
 
-      <!-- Clickable header → opens detail modal -->
-      <div class="card-header" onclick="openDetailModal('${dest.id}')">
-        <div class="card-flag-row">
-          <span class="card-flag">${dest.flag || '🌍'}</span>
-          <span class="card-vibe-badge" style="background:${getBadgeColor(dest.gradient)}">${sanitizeHTML(dest.vibe || '')}</span>
+      <!-- Hero image with overlay -->
+      <div class="card-hero" style="background:${dest.gradient || 'linear-gradient(135deg,#667eea,#764ba2)'}" onclick="openDetailModal('${dest.id}')">
+        ${imgURL ? `<img src="${imgURL}" class="card-hero-img" alt="${sanitizeHTML(dest.name)}" onerror="this.remove()">` : ''}
+        <div class="card-hero-overlay">
+          <div class="card-flag-row">
+            <span class="card-flag">${dest.flag || '🌍'}</span>
+            <span class="card-vibe-badge">${sanitizeHTML(dest.vibe || '')}</span>
+          </div>
+          <div class="card-name">${sanitizeHTML(dest.name)}</div>
+          <div class="card-country">${sanitizeHTML(dest.country)}</div>
         </div>
-        <div class="card-name">${sanitizeHTML(dest.name)}</div>
-        <div class="card-country">${sanitizeHTML(dest.country)}</div>
+      </div>
+
+      <!-- Description + tags -->
+      <div class="card-header" onclick="openDetailModal('${dest.id}')">
         <div class="card-description">${sanitizeHTML(dest.description || '')}</div>
         <div class="card-tags">${activityTags}</div>
       </div>
@@ -2704,11 +2774,44 @@ function buildDetailHTML(dest) {
 
   const fromAirport = currentUser?.airport || 'LAX';
   const flightURL = buildFlightURL(fromAirport, dest.airportCode);
+  const detailImgURL = DESTINATION_IMAGES[dest.id] || '';
+
+  // Weather for selected dates
+  const agreedDates = getAgreedDates();
+  const weatherData = WEATHER_DATA[dest.id];
+  let weatherHTML = '';
+  if (agreedDates && weatherData) {
+    const seasonal = getSeasonalStatus(dest);
+    const season = seasonal?.status || 'shoulder';
+    const weatherStr = weatherData[season] || '';
+    if (weatherStr) {
+      weatherHTML = `
+        <div class="detail-section">
+          <h3>🌡️ Weather During Your Dates</h3>
+          <div class="seasonal-banner ${season}" style="border-radius:var(--radius-sm);padding:10px 14px;">
+            ${seasonal?.label || ''}
+          </div>
+          <div class="weather-detail">${sanitizeHTML(weatherStr)}</div>
+        </div>`;
+    }
+  }
+
+  // Research links
+  const enc = encodeURIComponent(dest.name);
+  const researchLinks = [
+    { label: '🏖️ Best Beaches',   q: `best beaches in ${dest.name}` },
+    { label: '🎉 Nightlife',      q: `best nightlife bars clubs in ${dest.name}` },
+    { label: '🍜 Best Food',      q: `best restaurants food in ${dest.name}` },
+    { label: '🤿 Water Sports',   q: `water sports activities in ${dest.name}` },
+    { label: '🏛️ Culture & Tours', q: `cultural tours things to do in ${dest.name}` },
+    { label: '📸 TripAdvisor',    q: `${dest.name} site:tripadvisor.com` },
+  ].map(l => `<a href="https://www.google.com/search?q=${encodeURIComponent(l.q)}" target="_blank" rel="noopener noreferrer" class="research-link">${l.label}</a>`).join('');
 
   return `
     <div class="detail-hero" style="background:${dest.gradient || 'linear-gradient(135deg,#667eea,#764ba2)'}">
-      <span class="detail-hero-flag">${dest.flag || '🌍'}</span>
-      <div class="detail-hero-text">
+      ${detailImgURL ? `<img src="${detailImgURL}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;" alt="${sanitizeHTML(dest.name)}" onerror="this.remove()">` : ''}
+      <span class="detail-hero-flag" style="position:relative;z-index:1">${dest.flag || '🌍'}</span>
+      <div class="detail-hero-text" style="position:relative;z-index:1">
         <div class="detail-hero-name">${sanitizeHTML(dest.name)}</div>
         <div class="detail-hero-country">${sanitizeHTML(dest.country)}</div>
       </div>
@@ -2721,6 +2824,14 @@ function buildDetailHTML(dest) {
 
       <!-- Activity tags -->
       <div class="detail-tags">${activityTags}</div>
+
+      <!-- Research Links -->
+      <div class="detail-section">
+        <h3>🔗 Research Links</h3>
+        <div class="research-links">${researchLinks}</div>
+      </div>
+
+      ${weatherHTML}
 
       <!-- Meta grid -->
       <div class="detail-meta-grid">
